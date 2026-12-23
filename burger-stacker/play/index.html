@@ -1,0 +1,13 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Play Burger Stacker</title><style>
+html,body{margin:0;height:100%;overflow:hidden;background:#3e2732;color:#fff;font:700 1.1rem/1.4 ui-rounded,"SF Pro Rounded",Nunito,Roboto,system-ui,sans-serif;touch-action:none;-webkit-user-select:none;user-select:none}
+canvas{position:absolute;left:50%;top:0;transform:translateX(-50%);display:block;outline:0;touch-action:none}
+#wait{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:1.2rem;padding:1.5rem;text-align:center;background:#63372c}
+#wait img{width:min(62vw,40vh,280px);height:auto;border:6px solid #fff}#wait p{margin:0;max-width:22rem}progress{width:min(62vw,280px);height:16px;accent-color:#ffb400}a{color:#fff}</style></head><body>
+<canvas id="canvas" tabindex="0">This browser cannot show the game.</canvas><div id="wait"><img src="../window.webp" width="280" height="280" alt=""><p id="say">Getting Burger Stacker ready...</p><progress id="bar" max="1"></progress><a href="../">Back</a></div><script src="../../engine/index.js"></script><script>
+const cfg={"args": [], "canvasResizePolicy": 0, "executable": "../../engine/index", "mainPack": "game.pck", "fileSizes": {"../../engine/index.wasm": 39514754, "game.pck": 18285144}, "focusCanvas": true, "gdextensionLibs": [], "experimentalVK": false, "ensureCrossOriginIsolationHeaders": false},$=id=>document.getElementById(id),canvas=$('canvas');cfg.canvas=canvas;
+function fit(){const h=innerHeight,w=Math.min(innerWidth,Math.round(h*.62)),d=Math.min(devicePixelRatio||1,2);canvas.style.width=w+'px';canvas.style.height=h+'px';canvas.width=Math.round(w*d);canvas.height=Math.round(h*d)}
+addEventListener('resize',fit);fit();
+function stop(m){console.error(m);$('bar').remove();$('say').textContent=m}
+if(Engine.getMissingFeatures({threads:false}).length)stop('This browser is too old for the game, or its 3D graphics are switched off. Try the newest Chrome, Edge, Firefox or Safari.');
+else new Engine(cfg).startGame({onProgress(a,b){if(a>0&&b>0&&$('bar'))$('bar').value=a/b}}).then(()=>{$('wait').remove();fit();canvas.focus()},e=>stop('The game could not load. Check your connection, then open this page again.'));
+</script></body></html>

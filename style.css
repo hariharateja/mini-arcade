@@ -33,7 +33,11 @@ a{color:inherit}
 .intro{padding:2rem 1.5rem 2.25rem;background:var(--deep);color:#fff}
 .intro h1{margin:0;font-size:clamp(2.8rem,9vw,5.5rem)}
 .lead{margin:.8rem 0 0;max-width:36rem;font-size:1.35rem;font-weight:700;line-height:1.4}
-.soon{display:inline-block;margin:1.4rem 0 0;padding:.5rem 1rem;background:#fff;color:var(--ink);font-weight:800}
+.go{display:inline-block;margin-top:.4rem;padding:.7rem 2.2rem .8rem;background:#ffb400;color:var(--ink);font-size:1.6rem;font-weight:900;text-decoration:none;border-bottom:6px solid #b86a00}
+.go:hover{background:#ffc633}
+.go:active{transform:translateY(4px);border-bottom-width:2px}
+.soon{margin:1rem 0 0;max-width:36rem}
+.game{display:block;width:100%;height:min(92vh,960px);border:8px solid var(--deep);border-top:0;background:var(--deep)}
 .how,.shots{padding:2.5rem 1.5rem 0}
 .how ul{margin:0 0 1.2rem;padding-left:1.2rem;max-width:40rem}
 .how li{margin:.45rem 0;padding-left:.3rem}
